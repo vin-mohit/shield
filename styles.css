@@ -1,0 +1,341 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Shield of the Future — design system.
+ * Obsidian black surfaces, crimson accents, blood-drop decoration.
+ * Light mode = pale ash with the same crimson.
+ */
+
+@theme inline {
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-blood: var(--blood);
+  --color-safe: var(--safe);
+  --color-safe-foreground: var(--safe-foreground);
+  --color-warn: var(--warn);
+  --color-warn-foreground: var(--warn-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+
+  --color-google: var(--google-bg);
+  --color-google-foreground: var(--google-fg);
+  --color-google-border: var(--google-border);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --animate-drip: drip 9s ease-in infinite;
+  --animate-float-slow: float-slow 7s ease-in-out infinite;
+  --animate-scan-line: scan-line 1.6s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-rise: rise 0.6s ease-out both;
+}
+
+/* Light — pale ash, crimson accents */
+:root {
+  --radius: 1rem;
+  --background: oklch(0.965 0.004 30);
+  --foreground: oklch(0.17 0.012 20);
+  --surface: oklch(0.985 0.003 30);
+  --surface-2: oklch(0.93 0.006 25);
+  --card: oklch(0.99 0.002 30);
+  --card-foreground: oklch(0.17 0.012 20);
+  --popover: oklch(0.99 0.002 30);
+  --popover-foreground: oklch(0.17 0.012 20);
+  --primary: oklch(0.5 0.205 25);
+  --primary-glow: oklch(0.6 0.23 22);
+  --primary-foreground: oklch(0.985 0.005 30);
+  --secondary: oklch(0.92 0.01 25);
+  --secondary-foreground: oklch(0.22 0.02 20);
+  --muted: oklch(0.93 0.006 25);
+  --muted-foreground: oklch(0.45 0.015 20);
+  --accent: oklch(0.93 0.03 22);
+  --accent-foreground: oklch(0.35 0.14 25);
+  --destructive: oklch(0.52 0.21 25);
+  --destructive-foreground: oklch(0.985 0.005 30);
+  --border: oklch(0.88 0.01 25);
+  --input: oklch(0.88 0.01 25);
+  --ring: oklch(0.5 0.205 25);
+
+  --blood: oklch(0.42 0.17 25);
+  --blood-highlight: oklch(0.7 0.16 25);
+  --blood-opacity: 0.22;
+
+  --safe: oklch(0.58 0.15 155);
+  --safe-foreground: oklch(0.98 0.01 155);
+  --warn: oklch(0.72 0.16 70);
+  --warn-foreground: oklch(0.2 0.05 70);
+  --danger: oklch(0.52 0.21 25);
+  --danger-foreground: oklch(0.985 0.005 30);
+
+  --google-bg: oklch(1 0 0);
+  --google-fg: oklch(0.24 0 0);
+  --google-border: oklch(0.54 0.004 150);
+
+  --gradient-crimson: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-surface: linear-gradient(160deg, var(--card), var(--surface-2));
+  --gradient-hero: radial-gradient(ellipse at 70% 20%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 60%);
+  --shadow-card: 0 1px 0 color-mix(in oklab, var(--foreground) 4%, transparent), 0 12px 32px -16px color-mix(in oklab, var(--foreground) 22%, transparent);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent), 0 12px 40px -12px color-mix(in oklab, var(--primary) 45%, transparent);
+
+  --chart-1: oklch(0.5 0.205 25);
+  --chart-2: oklch(0.35 0.02 20);
+  --chart-3: oklch(0.72 0.16 70);
+  --chart-4: oklch(0.58 0.15 155);
+  --chart-5: oklch(0.6 0.23 22);
+  --sidebar: oklch(0.985 0.003 30);
+  --sidebar-foreground: oklch(0.17 0.012 20);
+  --sidebar-primary: oklch(0.5 0.205 25);
+  --sidebar-primary-foreground: oklch(0.985 0.005 30);
+  --sidebar-accent: oklch(0.93 0.006 25);
+  --sidebar-accent-foreground: oklch(0.17 0.012 20);
+  --sidebar-border: oklch(0.88 0.01 25);
+  --sidebar-ring: oklch(0.5 0.205 25);
+}
+
+/* Dark — obsidian black, crimson blood */
+.dark {
+  --background: oklch(0.12 0.006 20);
+  --foreground: oklch(0.95 0.006 30);
+  --surface: oklch(0.15 0.008 20);
+  --surface-2: oklch(0.19 0.012 20);
+  --card: oklch(0.16 0.009 20);
+  --card-foreground: oklch(0.95 0.006 30);
+  --popover: oklch(0.16 0.009 20);
+  --popover-foreground: oklch(0.95 0.006 30);
+  --primary: oklch(0.56 0.22 25);
+  --primary-glow: oklch(0.66 0.24 24);
+  --primary-foreground: oklch(0.985 0.005 30);
+  --secondary: oklch(0.21 0.014 20);
+  --secondary-foreground: oklch(0.95 0.006 30);
+  --muted: oklch(0.2 0.01 20);
+  --muted-foreground: oklch(0.68 0.015 25);
+  --accent: oklch(0.24 0.06 25);
+  --accent-foreground: oklch(0.9 0.05 25);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.985 0.005 30);
+  --border: oklch(0.26 0.018 20);
+  --input: oklch(0.26 0.018 20);
+  --ring: oklch(0.6 0.22 25);
+
+  --blood: oklch(0.45 0.19 25);
+  --blood-highlight: oklch(0.78 0.14 25);
+  --blood-opacity: 0.55;
+
+  --safe: oklch(0.7 0.16 155);
+  --safe-foreground: oklch(0.15 0.03 155);
+  --warn: oklch(0.8 0.15 75);
+  --warn-foreground: oklch(0.18 0.04 70);
+  --danger: oklch(0.62 0.23 25);
+  --danger-foreground: oklch(0.985 0.005 30);
+
+  --google-bg: oklch(0.17 0.002 286);
+  --google-fg: oklch(0.91 0.002 286);
+  --google-border: oklch(0.63 0.004 150);
+
+  --gradient-hero: radial-gradient(ellipse at 70% 20%, color-mix(in oklab, var(--primary) 28%, transparent), transparent 60%);
+  --shadow-card: 0 1px 0 color-mix(in oklab, var(--foreground) 5%, transparent) inset, 0 20px 40px -20px oklch(0 0 0 / 70%);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 45%, transparent), 0 16px 50px -12px color-mix(in oklab, var(--primary) 60%, transparent);
+
+  --chart-1: oklch(0.6 0.22 25);
+  --chart-2: oklch(0.45 0.02 20);
+  --chart-3: oklch(0.8 0.15 75);
+  --chart-4: oklch(0.7 0.16 155);
+  --chart-5: oklch(0.66 0.24 24);
+  --sidebar: oklch(0.15 0.008 20);
+  --sidebar-foreground: oklch(0.95 0.006 30);
+  --sidebar-primary: oklch(0.56 0.22 25);
+  --sidebar-primary-foreground: oklch(0.985 0.005 30);
+  --sidebar-accent: oklch(0.21 0.014 20);
+  --sidebar-accent-foreground: oklch(0.95 0.006 30);
+  --sidebar-border: oklch(0.26 0.018 20);
+  --sidebar-ring: oklch(0.6 0.22 25);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    color-scheme: dark;
+  }
+  html:not(.dark) {
+    color-scheme: light;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 40%, transparent);
+  }
+}
+
+@utility surface-card {
+  background: var(--gradient-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card);
+}
+
+@utility glow-ring {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility bg-crimson {
+  background-image: var(--gradient-crimson);
+}
+
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+
+@utility text-crimson {
+  background-image: var(--gradient-crimson);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility obsidian-grain {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, black, transparent 80%);
+  }
+}
+
+@keyframes drip {
+  0% {
+    transform: translateY(-10px) scaleY(0.9);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(60vh) scaleY(1.15);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(85vh) scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1deg);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
